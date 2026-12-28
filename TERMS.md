@@ -1,0 +1,18 @@
+# Ingredient terminology
+These label references support the vocabulary only. No outside patient data or online lookup enters the pipeline.
+- [Norinyl 1+50, RxNorm 749882](https://www.hl7.org/fhir/us/davinci-crd/STU2/ValueSet-orderDetail.html)
+- [Estrostep Fe](https://dailymed.nlm.nih.gov/dailymed/downloadpdffile.cfm?setid=9d22f708-09bb-41e1-97d3-ddf591cb3f94#page=1)
+- [Levora](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=684602ed-06c6-4633-b587-135c616f091e)
+- [Seasonique](https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=76f677b5-48f0-4fda-90c5-34756d7ea87b&type=display)
+- [NuvaRing](https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=7e6f14df-1ce5-43fa-ad21-90bc4d74bc6c)
+- [Natazia](https://www.dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=02c91fba-9c47-43ef-ac78-e82369798834&type=pdf#page=14)
+- [Yaz](https://www.dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=077bf6ff-afb8-4cb7-9faa-fbb6fd9f037f&type=pdf#page=30)
+- [Camila](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59985565-af09-21ba-0336-3f6db7711bd1)
+- [Jolivette](https://www.accessdata.fda.gov/drugsatfda_docs/nda/2012/202270Orig1s000NameR.pdf#page=48)
+- [Kyleena](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2e07c155-21e1-4781-9633-ce8bddd47080)
+- [Mirena](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dcbd6aa2-b3fa-479a-a676-56ea742962fc)
+- [Trinessa](https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=9599335c-4a8f-435d-b96c-27d5e5e34c39&type=display)
+- [Verzenio](https://dailymed.nlm.nih.gov/dailymed/downloadpdffile.cfm?setId=be4bc0de-0fdc-4d46-8d25-be43c79e6a06#page=45)
+- [Errin](https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=df29577b-c2f0-bea8-b048-7719972707aa&type=display)
+- [Liletta](https://www.dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=aaf0eb2a-f88a-4f26-a445-0fd30176c326&type=pdf#page=48)
+- [Ortho Tri-Cyclen](https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=c7de193c-d730-4f63-aa23-178b5f400967&type=display)

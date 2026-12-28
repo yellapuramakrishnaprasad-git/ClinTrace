@@ -1,0 +1,1 @@
+{"files":[{"name":"patients","rows":500,"rejected":1},{"name":"conditions","rows":3000,"rejected":30},{"name":"medications","rows":6000,"rejected":20},{"name":"observations","rows":80000,"rejected":500}],"cohort":[{"stage":"Diabetes","count":120},{"stage":"Metformin","count":80},{"stage":"Adult at start","count":76},{"stage":"Later elevated HbA1c","count":53}]}

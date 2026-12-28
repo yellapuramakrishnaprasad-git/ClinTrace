@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ClinTrace • Research demo</title>
+<style>body{margin:auto;max-width:780px;padding:4vw;font:16px/1.55 system-ui;color:#153449;background:#f1f6f7}section{padding:1.4rem;background:white;border-radius:16px;margin:18px 0}h1{line-height:1.15;font-size:clamp(24px,4vw,36px)}h2{font-size:19px;margin-top:0}small,b,strong{color:#006859}strong{font-size:42px}.row{display:grid;grid-template-columns:40% 1fr auto;align-items:center;gap:10px;margin:12px 0}meter{width:100%;height:24px}ul{list-style:none;padding:0}li,details{border-top:1px solid #ddd;padding:9px 0}li b{margin-right:14px}summary{cursor:pointer}pre{white-space:pre-wrap}@media print{body{font-size:12px;padding:0}section{margin:0;padding:8px}}</style>
+<small>CLINTRACE &nbsp; / &nbsp; SYNTHETIC DATA &nbsp; / &nbsp; SAVED DEMO</small>
+<h1>Who had elevated HbA1c after starting metformin?</h1>
+<section><strong>66</strong> patients qualified
+<p>Diabetes at any time, age 18 or older at the first prescription, and at least one HbA1c above 5.7% on a later calendar day. Same-day tests do not qualify.</p><div class="row"><span>Diabetes</span><meter min="0" max="382" value="382"></meter><b>382</b></div><div class="row"><span>Metformin</span><meter min="0" max="382" value="215"></meter><b>215</b></div><div class="row"><span>Adult at start</span><meter min="0" max="382" value="215"></meter><b>215</b></div><div class="row"><span>Later elevated HbA1c</span><meter min="0" max="382" value="66"></meter><b>66</b></div><p><b>Verified</b> - Raw CSV and shifted database memberships matched at all four stages.</p></section>
+<section><h2>What happened when we introduced errors?</h2>These checks ran against a separate temporary copy. The refusal check uses the API. The last check changes the patient behind a diagnosis while keeping the diagnosis total fixed.<ul><li><b>Pass</b> Duplicate → rejected: duplicate row</li><li><b>Pass</b> Wrong HbA1c unit → rejected: wrong unit</li><li><b>Pass</b> February 31 → rejected: invalid date or value</li><li><b>Pass</b> Orphan event → rejected: unknown patient</li><li><b>Pass</b> Small cohort → HTTP 403, count withheld</li><li><b>Pass</b> Same diagnosis count, different patient → membership mismatch detected</li></ul></section>
+<section><h2>Inspect the import</h2><p>1,891,032 rows read · 1,249 rejected. Expand each file for rule counts. Rules can overlap.</p><details><summary>Patients · 3,539 records</summary><pre>Rows with blanks: 3,535
+Death blank: 2,000
+Death shifted: 1,539
+Shifted rows: 3,539</pre></details><details><summary>Conditions · 35,874 records</summary><pre>Rows with blanks: 22,007
+Stop blank: 22,007
+Stop shifted: 13,867
+Shifted rows: 35,874</pre></details><details><summary>Medications · 371,210 records</summary><pre>Rows with blanks: 89,704
+Stop blank: 11,819
+Stop shifted: 359,321
+Stop before start: 70
+Shifted rows: 371,210</pre></details><details><summary>Observations · 1,480,409 records</summary><pre>Rows with blanks: 121,362
+Non numeric event: 108,308
+Shifted rows: 1,479,160
+Duplicate row: 1,249</pre></details>
+<details><summary>Normalization totals</summary><pre>Mapped drugs: 371,210
+Unmapped drugs: 0
+Separate unit: 14,640
+Unit alias: 30
+Mass converted: 10</pre></details></section>
+<small>MITRE Coherent Data Set · CC BY 4.0 · Aggregate results · Reproduce with python report.py and the input folder.</small></html>

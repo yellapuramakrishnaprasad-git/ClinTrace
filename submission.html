@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>ClinTrace | Design and AI log</title>
+<style>
+@page{size:A4;margin:17mm}body{max-width:690px;margin:3em auto;color:#173249;font:15px/1.5 system-ui}h1{font-size:34px;letter-spacing:-1px;margin:0}h2{font-size:17px;margin:1em 0 .2em;color:#08665f}p{margin:0 0 .6em}header{border-bottom:2px solid #158478;padding-bottom:10px}small{letter-spacing:1px;color:#08665f}strong{color:#08665f}@media print{body{margin:0;font-size:10pt}h2{font-size:12pt}}
+</style>
+<header><small>DUMROO 2026 &nbsp; / &nbsp; PROBLEM 03 &nbsp; / &nbsp; DESIGN AND AI LOG</small><h1>ClinTrace</h1><strong>66 patients</strong> met all four conditions in the supplied synthetic extract.</header>
+<h2>How the cohort is built</h2>
+<p>Python streams four synthetic CSV files into one local SQLite database. Patients with diagnosis 44054006 at any time enter the cohort. We require age 18 or older at the first metformin start and an HbA1c reading above 5.7% on a later calendar day. The query counts each qualifying patient once. FastAPI exposes aggregate results only.</p>
+<h2>What happens to imperfect records</h2>
+<p>We record each rejection by file, row number and reason. Exact repeats do not create new events. An earlier stop date cannot invalidate a usable prescription start, so we clear that stop and log the correction. We convert compatible units and keep indexed and unindexed rates separate.</p>
+<h2>Two safeguards for research accuracy</h2>
+<p>We replace patient references with keyed pseudonyms and discard identifying fields. One stable offset shifts all dates per patient, including the calculated 18th birthday. This preserves eligibility across leap years.</p>
+<p><strong>Original feature.</strong> Two errors can cancel out and leave a convincing total. That observation inspired a verifier that compares the actual membership of every stage before and after shifting, using separate Python and SQL calculations. In a temporary copy, the verifier catches a swapped diagnosis even though its count stays the same.</p>
+<h2>Privacy limits and scope</h2>
+<p>The API withholds counts below ten. Two large overlapping results can still differ by one. For shared use we would restrict thresholds, track previously released sets across users, and withhold results or complementary totals that isolate small groups. This protection is a design proposal. The prototype runs locally on synthetic data.</p>
+<p>We omit free text and qualitative values to reduce disclosure risk. A local vocabulary covers this extract. A broader terminology service, accounts and remote hosting are outside the scope of this demo.</p>
+<h2>AI assistance and corrections</h2>
+<p>Codex drafted ingestion, queries and tests. Its early vocabulary missed brand-only products and its first chronology check discarded valid starts. We added aliases and preserved starts with an audit trail. Antigravity built the dashboard. Its original type check skipped application files, so it switched to the application configuration and fixed the resulting errors.</p>
+<small>MITRE COHERENT DATA SET &nbsp; / &nbsp; CC BY 4.0 &nbsp; / &nbsp; SYNTHETIC DATA ONLY</small></html>
