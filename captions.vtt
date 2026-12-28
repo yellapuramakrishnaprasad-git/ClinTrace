@@ -1,111 +1,65 @@
 WEBVTT
 
-1
-00:00:00.400 --> 00:00:03.250
-What if your patient count is exactly right,
+00:00:00.550 --> 00:00:07.010
+What if we get the right patient count, but include the wrong people?
 
-2
-00:00:03.300 --> 00:00:06.950
-but the wrong people are in it?
+00:00:07.060 --> 00:00:09.610
+That's why I built ClinTrace.
 
-3
-00:00:07.000 --> 00:00:08.500
-ClinTrace checks for that.
+00:00:09.660 --> 00:00:15.370
+Brings together nearly 1.9 million synthetic records from four files.
 
-4
-00:00:08.550 --> 00:00:14.950
-It connects four files containing nearly
-1.9 million synthetic clinical records.
+00:00:15.420 --> 00:00:21.600
+I started with 382 patients who had type 2 diabetes.
 
-5
-00:00:15.000 --> 00:00:16.500
-Here’s our research question.
+00:00:21.650 --> 00:00:28.000
+Of those, 215 were adults at their first metformin prescription.
 
-6
-00:00:16.550 --> 00:00:21.350
-We start with 382 patients
-with type 2 diabetes.
+00:00:28.050 --> 00:00:33.000
+How many later had an A1C reading above 5.7 percent?
 
-7
-00:00:21.400 --> 00:00:27.950
-215 were adults when they
-first started metformin.
-
-8
-00:00:28.000 --> 00:00:32.950
-How many later had an A1c reading
-above 5.7 percent?
-
-9
-00:00:33.000 --> 00:00:34.350
+00:00:33.050 --> 00:00:34.510
 Sixty-six.
 
-10
-00:00:34.400 --> 00:00:36.950
-Same-day tests don’t count.
+00:00:34.560 --> 00:00:36.950
+I excluded same-day tests.
 
-11
-00:00:37.000 --> 00:00:40.950
-The import caught 1,249
-duplicate observations.
+00:00:37.000 --> 00:00:41.290
+ClinTrace caught 1,249 duplicate observations.
 
-12
-00:00:41.000 --> 00:00:45.350
-It also found 70 prescriptions
-that ended before they started.
+00:00:41.340 --> 00:00:46.050
+It also found 70 prescriptions with end dates before their start dates.
 
-13
-00:00:45.400 --> 00:00:47.350
-We kept the valid start dates,
+00:00:46.100 --> 00:00:50.950
+I kept the start dates, removed the incorrect end dates, and logged each change.
 
-14
-00:00:47.400 --> 00:00:50.950
-cleared the inconsistent stops,
-and logged each correction.
+00:00:51.000 --> 00:00:55.050
+To protect privacy, ClinTrace removes names and addresses, replaces patient IDs,
 
-15
-00:00:51.000 --> 00:00:55.350
-ClinTrace drops names and addresses,
-replaces patient IDs,
+00:00:55.100 --> 00:00:59.970
+and shifts each person's dates by the same number of days.
 
-16
-00:00:55.400 --> 00:00:59.950
-and shifts each person’s dates together
-to preserve the intervals.
+00:01:00.020 --> 00:01:03.660
+Here, fewer than ten patients match the query.
 
-17
-00:01:00.000 --> 00:01:03.200
-Here, a query matches fewer than 10 patients.
+00:01:03.710 --> 00:01:06.860
+So the system hides the exact count.
 
-18
-00:01:03.250 --> 00:01:06.950
-The server refuses to reveal the count.
+00:01:06.910 --> 00:01:09.390
+Now, here's the swap test.
 
-19
-00:01:07.000 --> 00:01:08.500
-Now for the swap.
+00:01:09.440 --> 00:01:14.970
+In a temporary copy, I moved one diagnosis from one patient to another.
 
-20
-00:01:08.550 --> 00:01:14.950
-In a temporary copy, we move one diagnosis
-from one synthetic patient to another.
+00:01:15.020 --> 00:01:16.950
+The count stayed the same.
 
-21
-00:01:15.000 --> 00:01:16.900
-The total stays the same.
+00:01:17.000 --> 00:01:22.150
+But ClinTrace checked who was included and caught the error.
 
-22
-00:01:16.950 --> 00:01:22.150
-But our independent check compares
-who qualified and catches the mismatch.
+00:01:22.200 --> 00:01:26.330
+On the original data, both checks agreed at every step.
 
-23
-00:01:22.200 --> 00:01:25.300
-On the original data, all four stages agree.
-
-24
-00:01:25.350 --> 00:01:29.550
-Sixty-six patients, verified without
-revealing a single identity.
-
+00:01:26.380 --> 00:01:28.450
+Sixty-six patients.
 
