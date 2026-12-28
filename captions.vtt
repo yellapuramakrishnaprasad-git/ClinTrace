@@ -1,0 +1,111 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.250
+What if your patient count is exactly right,
+
+2
+00:00:03.300 --> 00:00:06.950
+but the wrong people are in it?
+
+3
+00:00:07.000 --> 00:00:08.500
+ClinTrace checks for that.
+
+4
+00:00:08.550 --> 00:00:14.950
+It connects four files containing nearly
+1.9 million synthetic clinical records.
+
+5
+00:00:15.000 --> 00:00:16.500
+Here’s our research question.
+
+6
+00:00:16.550 --> 00:00:21.350
+We start with 382 patients
+with type 2 diabetes.
+
+7
+00:00:21.400 --> 00:00:27.950
+215 were adults when they
+first started metformin.
+
+8
+00:00:28.000 --> 00:00:32.950
+How many later had an A1c reading
+above 5.7 percent?
+
+9
+00:00:33.000 --> 00:00:34.350
+Sixty-six.
+
+10
+00:00:34.400 --> 00:00:36.950
+Same-day tests don’t count.
+
+11
+00:00:37.000 --> 00:00:40.950
+The import caught 1,249
+duplicate observations.
+
+12
+00:00:41.000 --> 00:00:45.350
+It also found 70 prescriptions
+that ended before they started.
+
+13
+00:00:45.400 --> 00:00:47.350
+We kept the valid start dates,
+
+14
+00:00:47.400 --> 00:00:50.950
+cleared the inconsistent stops,
+and logged each correction.
+
+15
+00:00:51.000 --> 00:00:55.350
+ClinTrace drops names and addresses,
+replaces patient IDs,
+
+16
+00:00:55.400 --> 00:00:59.950
+and shifts each person’s dates together
+to preserve the intervals.
+
+17
+00:01:00.000 --> 00:01:03.200
+Here, a query matches fewer than 10 patients.
+
+18
+00:01:03.250 --> 00:01:06.950
+The server refuses to reveal the count.
+
+19
+00:01:07.000 --> 00:01:08.500
+Now for the swap.
+
+20
+00:01:08.550 --> 00:01:14.950
+In a temporary copy, we move one diagnosis
+from one synthetic patient to another.
+
+21
+00:01:15.000 --> 00:01:16.900
+The total stays the same.
+
+22
+00:01:16.950 --> 00:01:22.150
+But our independent check compares
+who qualified and catches the mismatch.
+
+23
+00:01:22.200 --> 00:01:25.300
+On the original data, all four stages agree.
+
+24
+00:01:25.350 --> 00:01:29.550
+Sixty-six patients, verified without
+revealing a single identity.
+
+
