@@ -1,0 +1,11 @@
+const snapshot={"files": [{"name": "patients", "rows": 3539, "rejected": 0, "rules": {"rows_with_blanks": 3535, "death_blank": 2000, "death_shifted": 1539, "shifted_rows": 3539}, "reasons": {}}, {"name": "conditions", "rows": 35874, "rejected": 0, "rules": {"rows_with_blanks": 22007, "stop_blank": 22007, "stop_shifted": 13867, "shifted_rows": 35874}, "reasons": {}}, {"name": "medications", "rows": 371210, "rejected": 0, "rules": {"rows_with_blanks": 89704, "stop_blank": 11819, "stop_shifted": 359321, "stop_before_start": 70, "shifted_rows": 371210}, "reasons": {}}, {"name": "observations", "rows": 1480409, "rejected": 1249, "rules": {"rows_with_blanks": 121362, "non_numeric_event": 108308, "shifted_rows": 1479160}, "reasons": {"duplicate row": 1249}}], "cohort": [{"stage": "Diabetes", "count": 382}, {"stage": "Metformin", "count": 215}, {"stage": "Adult at start", "count": 215}, {"stage": "Later elevated HbA1c", "count": 66}], "quality": {"mapped_drugs": 371210, "unmapped_drugs": 0, "separate_unit": 14640, "unit_alias": 30, "mass_converted": 10}};const results={"diagnosis:44054006:": {"count": 382}, "drug:metformin:": {"count": 215}, "lab:4548-4:5.7": {"count": 1400}, "lab:4548-4:6.5": {"count": 84}};
+const originalFetch=window.fetch.bind(window);
+window.fetch=async function(path,options){
+ if(path==='/api/summary') return Response.json(snapshot);
+ if(path!=='/api/count')return originalFetch(path,options);
+ const q=JSON.parse(options.body);
+ if(q.kind==='diagnosis'&&q.code==='999999999999')return Response.json({detail:'Count suppressed'},{status:403});
+ const record=results[q.kind+':'+q.code.toLowerCase()+':'+(q.above??'')];
+ return record?Response.json(record):Response.json({detail:'This published snapshot supports the presets only. Run ClinTrace locally for custom queries.'},{status:422});
+};
+document.addEventListener('DOMContentLoaded',()=>{let el=document.createElement('div');el.style='position:fixed;bottom:0;left:0;right:0;background:#093344;color:white;font:14px system-ui;padding:7px;text-align:center;z-index:9999';el.innerHTML='Interactive demo · Saved aggregate results and preset queries only · <a style="color:#74edd3" href="https://github.com/yellapuramakrishnaprasad-git/ClinTrace">Full local app</a>';document.body.appendChild(el)});
